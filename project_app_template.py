@@ -19,7 +19,7 @@ choice = st.sidebar.radio("نوع الفحص", ["فحص أولي", "فحوصات
 file_name = "model.joblib" if choice == "فحص أولي" else "model_full.joblib"
 bundle = load_bundle(file_name)
 st.title(bundle["title"])
-st.caption(f"Model quality on unseen data: {bundle['metric_text']}")      # TODO: explain your project in one sentence
+# TODO: explain your project in one sentence
 
 inputs = {}
 with st.sidebar.form("patient"):
