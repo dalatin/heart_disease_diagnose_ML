@@ -1,0 +1,1 @@
+python -m streamlit run project_app_template.py

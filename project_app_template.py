@@ -4,7 +4,7 @@ Put this file next to the model.joblib created with make_bundle(...) and run:
     streamlit run project_app_template.py
 """
 from pathlib import Path
-
+import matplotlib.pyplot as plt
 import joblib
 import pandas as pd
 import streamlit as st
@@ -49,5 +49,12 @@ elif bundle["task"] == "clustering":
     st.metric("Segment", names.get(segment, f"Segment {segment}"))
 else:
     st.metric(f"Predicted {bundle['target_name']}", f"{float(bundle['model'].predict(row)[0]):,.2f}")
-
+fig, ax = plt.subplots(figsize=(6, 1.4))
+ax.barh([0], [p_disease], height=0.45, color="C0")
+ax.axvline(model.threshold, linestyle="--", linewidth=1.5, color="C1", label=f"Threshold ({model.threshold:.0%})")
+ax.set_xlim(0, 1)
+ax.set_yticks([])
+ax.set_xlabel("Predicted Probability")
+ax.legend(loc="upper right")
+st.pyplot(fig)
 # TODO: add one chart that helps the user understand the prediction (see session 10, step 4)
